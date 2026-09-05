@@ -1,117 +1,116 @@
-# Economía Circular — Landing page
+# Circular Economy — Landing page
 
-Landing page de conversión para un mercado B2B donde empresas de manufactura y
-construcción venden o intercambian materiales sobrantes con otras empresas de su
-zona.
+Conversion landing page for a B2B marketplace where manufacturing and
+construction companies sell or trade surplus material with other businesses in
+their area.
 
-**[Ver demo en vivo →](https://santiagocastro1506.github.io/Landing-Page-Test2/)**
+**[View the live demo →](https://santiagocastro1506.github.io/Landing-Page-Test2/)**
 
-> **Proyecto de demostración.** No existe la empresa, ni la red, ni las cifras.
-> Las compañías y los testimonios son ficticios, y el formulario no envía ni
-> almacena ningún dato. Es un ejercicio de diseño e implementación de interfaz.
+> **Demonstration project.** The company does not exist, nor does the network,
+> nor the figures. The businesses and testimonials are fictional, and the form
+> neither sends nor stores any data. This is a UI design and implementation
+> exercise.
 
 ## Stack
 
-| Pieza | Elección |
+| Piece | Choice |
 | --- | --- |
-| Framework | Next.js 16 (App Router, Turbopack, export estático) |
-| Lenguaje | TypeScript |
-| Estilos | Tailwind CSS v4 (tokens en CSS variables) |
-| Componentes | shadcn/ui — estilo `radix-nova`, sobre Radix UI |
-| Iconos | Lucide |
-| Tipografía | Geist (UI) · Instrument Serif (display) |
-| Despliegue | GitHub Pages vía GitHub Actions |
+| Framework | Next.js 16 (App Router, Turbopack, static export) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 (tokens as CSS variables) |
+| Components | shadcn/ui — `radix-nova` style, on Radix UI |
+| Icons | Lucide |
+| Typography | Geist (UI) · Instrument Serif (display) |
+| Hosting | GitHub Pages via GitHub Actions |
 
-## Arranque
+## Getting started
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build      # export estático en ./out
+npm run build      # static export into ./out
 npx eslint .       # lint
-npx tsc --noEmit   # tipos
+npx tsc --noEmit   # types
 ```
 
-## Estructura
+## Structure
 
 ```
 src/
 ├── app/
-│   ├── globals.css          Tokens de diseño, capas y utilidades de motion
-│   ├── icon.svg             Marca como favicon
-│   ├── layout.tsx           Fuentes, metadata, Toaster
-│   └── page.tsx             Composición de secciones
+│   ├── globals.css          Design tokens, layers and motion utilities
+│   ├── icon.svg             Brand mark as favicon
+│   ├── layout.tsx           Fonts, metadata, Toaster
+│   └── page.tsx             Section composition
 ├── components/
-│   ├── brand/               Marca y wordmarks de empresas
-│   ├── layout/              Banner de demo, header y footer
-│   ├── sections/            Hero, Beneficios, Prueba social, FAQ, CTA final
+│   ├── brand/               Brand mark and company wordmarks
+│   ├── layout/              Demo banner, header and footer
+│   ├── sections/            Hero, Benefits, Social proof, FAQ, Final CTA
 │   ├── shared/              Reveal, SectionHeading, EarlyAccessForm
-│   └── ui/                  Componentes de shadcn/ui
+│   └── ui/                  shadcn/ui components
 └── lib/
-    ├── content.ts           Todo el copy y los datos de la página
-    └── utils.ts             Helper `cn`
+    ├── content.ts           All copy and page data
+    └── utils.ts             `cn` helper
 ```
 
-El copy vive separado del layout en `lib/content.ts`, así que se puede revisar,
-traducir o mover a un CMS sin tocar un componente.
+Copy lives apart from layout in `lib/content.ts`, so it can be reviewed,
+translated or moved to a CMS without touching a component.
 
-## Decisiones de diseño
+## Design decisions
 
-**Paleta.** Papel cálido, pino profundo y arcilla, definidos en `oklch` y
-deliberadamente desaturados. Las sombras son multicapa y están tintadas en verde,
-nunca negro puro: el negro sobre papel cálido se lee como suciedad.
+**Palette.** Warm paper, deep pine and clay, defined in `oklch` and deliberately
+desaturated. Shadows are multi-layer and tinted green, never pure black — black
+over warm paper reads as dirt.
 
-**Estilo.** *Soft UI Evolution* en lugar de neumorfismo puro — este último no
-alcanza contraste AA y no soporta modo oscuro.
+**Style.** *Soft UI Evolution* rather than true neumorphism, which fails AA
+contrast and has no workable dark mode.
 
-**Modo oscuro.** Los tokens están completos bajo `.dark`, pero no hay selector en
-la interfaz. Basta con añadir la clase `dark` al elemento `<html>` para activarlo.
+**Dark mode.** Tokens are complete under `.dark`, but there is no toggle in the
+UI. Adding the `dark` class to `<html>` switches the whole page.
 
 ## Motion
 
-Un solo ritmo para todo el producto, definido en `globals.css`:
+One rhythm across the product, defined in `globals.css`:
 
-- `--ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1)` para entradas y presiones.
-- **Nada anima por encima del pliegue.** El titular es el elemento LCP; animarlo
-  retrasa su pintado sin beneficio para quien llega a leerlo.
-- Los reveals al hacer scroll son solo de entrada y el observer se desconecta tras
-  la primera intersección.
-- Los estados `hover` con desplazamiento están detrás de
-  `@media (hover: hover) and (pointer: fine)`: en táctil el `:hover` se dispara al
-  tocar y dejaría las tarjetas levantadas.
-- `prefers-reduced-motion` conserva las transiciones de opacidad y elimina las de
-  desplazamiento.
+- `--ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1)` for entrances and presses.
+- **Nothing above the fold animates.** The headline is the LCP element, and
+  animating it delays its paint for no benefit to the person who came to read it.
+- Scroll reveals are enter-only, and the observer disconnects after the first
+  intersection.
+- Hover states that move are gated behind
+  `@media (hover: hover) and (pointer: fine)` — on touch, `:hover` fires on tap
+  and would leave cards stuck in the lifted state.
+- `prefers-reduced-motion` keeps opacity transitions and drops positional ones.
 
-## Accesibilidad
+## Accessibility
 
-- Contraste verificado: el texto secundario se mantiene en `L 0.478` para superar
-  4.5:1 sobre el fondo de papel.
-- Áreas táctiles de 44px como mínimo en toda la navegación.
-- Enlace de salto al contenido, `focus-visible` en todo elemento interactivo y
-  jerarquía de encabezados secuencial.
-- Los errores de formulario usan `role="alert"` y devuelven el foco al campo.
+- Contrast verified: secondary text sits at `L 0.478` to clear 4.5:1 against the
+  paper background.
+- Touch targets of at least 44px throughout the navigation.
+- Skip link, `focus-visible` on every interactive element, and a sequential
+  heading hierarchy.
+- Form errors use `role="alert"` and return focus to the offending field.
 
-## Formulario
+## The form
 
-`components/shared/early-access-form.tsx` **no tiene backend**: la latencia se
-simula con un `setTimeout` y el punto de integración está marcado en ese archivo.
+`components/shared/early-access-form.tsx` **has no backend**: latency is faked
+with a `setTimeout`, and the integration point is marked in that file.
 
-La validación sí es real e incluye el rechazo de dominios personales (Gmail,
-Hotmail y similares), un filtro habitual en captación B2B. Si pruebas la demo con
-un correo personal verás ese estado de error en lugar del de éxito: es
-intencional.
+Validation is real, and includes rejecting personal domains (Gmail, Hotmail and
+similar), a common filter in B2B signup. Trying the demo with a personal address
+shows that error state instead of the success state — that is intentional.
 
-## Despliegue
+## Deployment
 
-`.github/workflows/deploy.yml` construye el export estático y lo publica en
-GitHub Pages en cada push a `main`. Para activarlo la primera vez:
+`.github/workflows/deploy.yml` builds the static export and publishes it to
+GitHub Pages on every push to `main`. To enable it the first time:
 **Settings → Pages → Source: GitHub Actions**.
 
-Next inyecta el prefijo de ruta en el bundle en tiempo de compilación, así que el
-workflow pasa `NEXT_PUBLIC_BASE_PATH` y `NEXT_PUBLIC_SITE_URL` desde la propia
-configuración de Pages. En local y en cualquier host de dominio raíz ambas quedan
-vacías y el sitio funciona sin cambios.
+Next inlines the path prefix into the bundle at build time, so the workflow
+passes `NEXT_PUBLIC_BASE_PATH` and `NEXT_PUBLIC_SITE_URL` from the Pages
+configuration itself. Locally, and on any root-domain host, both stay empty and
+the site works unchanged.
 
-## Licencia
+## License
 
-MIT — ver [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).

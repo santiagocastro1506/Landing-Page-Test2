@@ -10,13 +10,13 @@ import { FAQS } from "@/lib/content";
 
 export function Faq() {
   return (
-    <section id="preguntas" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="faq" className="scroll-mt-24 py-20 sm:py-28">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="Preguntas"
-            title="Lo que preguntan antes de entrar"
-            lede="Si algo queda fuera de esta lista, escríbenos y lo respondemos en la llamada de alta."
+            eyebrow="Questions"
+            title="What companies ask before joining"
+            lede="If something is not covered here, write to us and we will answer it on the onboarding call."
           />
         </Reveal>
 

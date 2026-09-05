@@ -28,14 +28,14 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <a
-          href="#inicio"
+          href="#top"
           className="-m-2 rounded-lg p-2 transition-opacity duration-200 hover:opacity-70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         >
           <Logo />
-          <span className="sr-only">Ir al inicio</span>
+          <span className="sr-only">Back to top</span>
         </a>
 
-        <nav aria-label="Secciones" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -52,7 +52,7 @@ export function SiteHeader() {
           variant="outline"
           className="press h-11 rounded-xl border-border bg-surface px-4 text-sm font-medium shadow-[var(--shadow-soft-sm)] hover:bg-brand-soft hover:text-foreground"
         >
-          <a href="#acceso">Acceso a Empresas</a>
+          <a href="#access">Company access</a>
         </Button>
       </div>
     </header>

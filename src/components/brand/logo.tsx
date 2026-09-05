@@ -1,3 +1,4 @@
+import { BRAND_NAME } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
@@ -41,7 +42,7 @@ export function Logo({
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark className={cn("size-6 text-brand", markClassName)} />
       <span className="text-[0.9375rem] leading-none font-semibold tracking-[-0.01em]">
-        Economía Circular
+        {BRAND_NAME}
       </span>
     </span>
   );

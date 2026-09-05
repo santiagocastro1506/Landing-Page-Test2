@@ -27,13 +27,13 @@ const PERSONAL_DOMAINS = [
 
 function validate(email: string): string | null {
   const value = email.trim();
-  if (!value) return "Escribe el correo con el que damos de alta a tu empresa.";
+  if (!value) return "Enter the email we should register your company with.";
   if (!EMAIL_PATTERN.test(value))
-    return "Ese correo no tiene un formato válido. Revisa que incluya @ y dominio.";
+    return "That email is not valid. Check that it includes @ and a domain.";
 
   const domain = value.split("@")[1]?.toLowerCase();
   if (domain && PERSONAL_DOMAINS.includes(domain))
-    return "Usa tu correo corporativo: verificamos la empresa antes de dar acceso.";
+    return "Use your work email: we verify the company before granting access.";
 
   return null;
 }
@@ -77,8 +77,8 @@ export function EarlyAccessForm({
     await new Promise((resolve) => setTimeout(resolve, 900));
 
     setStatus("success");
-    toast.success("Solicitud registrada", {
-      description: "Es una demo: no se envió ni se guardó ningún dato.",
+    toast.success("Request received", {
+      description: "This is a demo: nothing was sent or stored.",
     });
   }
 
@@ -104,9 +104,9 @@ export function EarlyAccessForm({
           <CheckIcon className="size-4" strokeWidth={2.5} />
         </span>
         <div className="min-w-0">
-          <p className="text-sm font-medium">Solicitud registrada</p>
+          <p className="text-sm font-medium">Request received</p>
           <p className={cn("text-sm", inverted ? "text-primary-foreground/70" : "text-muted-foreground")}>
-            Te escribimos a {email.trim()} en menos de 48 horas hábiles.
+            We will email you at {email.trim()} within 48 business hours.
           </p>
           {/*
             The submit handler is a setTimeout, not a request. Without this
@@ -119,7 +119,7 @@ export function EarlyAccessForm({
               inverted ? "text-primary-foreground/60" : "text-muted-foreground",
             )}
           >
-            Demo: el correo no se envió ni se almacenó.
+            Demo: the address was not sent or stored.
           </p>
         </div>
       </div>
@@ -135,7 +135,7 @@ export function EarlyAccessForm({
           inverted ? "text-primary-foreground/70" : "text-muted-foreground",
         )}
       >
-        Correo corporativo
+        Work email
       </Label>
 
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -146,7 +146,7 @@ export function EarlyAccessForm({
           name="email"
           inputMode="email"
           autoComplete="email"
-          placeholder="nombre@tuempresa.com"
+          placeholder="name@yourcompany.com"
           value={email}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
@@ -176,11 +176,11 @@ export function EarlyAccessForm({
           {submitting ? (
             <>
               <Loader2 className="size-4 animate-spin" />
-              Enviando
+              Sending
             </>
           ) : (
             <>
-              Solicitar acceso
+              Request access
               <ArrowRight
                 data-icon="inline-end"
                 className="size-4 transition-transform duration-200 ease-out group-hover/button:translate-x-0.5"
@@ -208,7 +208,7 @@ export function EarlyAccessForm({
             inverted ? "text-primary-foreground/60" : "text-muted-foreground",
           )}
         >
-          Sin costo durante el piloto. Respondemos en menos de 48 horas hábiles.
+          Free during the pilot. We reply within 48 business hours.
         </p>
       )}
     </form>

@@ -7,6 +7,17 @@
  * for design purposes.
  */
 
+/**
+ * Product name. Kept as a constant because it is the one string that is a
+ * naming decision rather than copy — swap it here and the header, footer and
+ * page metadata follow.
+ */
+export const BRAND_NAME = "Circular Economy";
+
+/** Repository behind this demo, linked from the banner and the footer. */
+export const REPO_URL =
+  "https://github.com/santiagocastro1506/Landing-Page-Test2";
+
 export type Benefit = {
   id: string;
   title: string;
@@ -38,72 +49,72 @@ export type Stat = {
 };
 
 export const HERO_STATS: Stat[] = [
-  { value: "340+", label: "Empresas en la red" },
-  { value: "12 400 t", label: "Material reintegrado" },
-  { value: "31 %", label: "Ahorro medio en insumos" },
+  { value: "340+", label: "Companies on the network" },
+  { value: "12,400 t", label: "Material put back to use" },
+  { value: "31%", label: "Average saving on inputs" },
 ];
 
 export const BENEFITS: Benefit[] = [
   {
-    id: "residuos",
-    title: "Reducción de desperdicios",
+    id: "waste",
+    title: "Less waste to dispose of",
     description:
-      "Publica el excedente que hoy pagas por desechar y conviértelo en inventario disponible. Cada lote sale de tu almacén con trazabilidad y certificado de destino.",
-    metric: "−68 %",
-    metricLabel: "Residuo enviado a relleno sanitario",
+      "List the surplus you currently pay someone to haul away and turn it into available inventory. Every lot leaves your warehouse with traceability and a certificate of destination.",
+    metric: "−68%",
+    metricLabel: "Less waste sent to landfill",
   },
   {
-    id: "ahorro",
-    title: "Ahorro en materias primas",
+    id: "savings",
+    title: "Cheaper raw materials",
     description:
-      "Abastécete de material verificado a una fracción del precio de mercado. Acero, madera, polímeros y áridos que otra planta ya no necesita, listos para tu línea.",
-    metric: "31 %",
-    metricLabel: "Menor costo frente a compra tradicional",
+      "Source verified material at a fraction of market price. Steel, timber, polymers and aggregates another plant no longer needs, ready for your line.",
+    metric: "31%",
+    metricLabel: "Lower cost than buying new",
   },
   {
-    id: "logistica",
-    title: "Logística local",
+    id: "logistics",
+    title: "Local logistics",
     description:
-      "Filtramos por radio de cercanía antes que por precio. Menos kilómetros significa menos flete, menos emisiones y entregas en días, no en semanas.",
+      "We sort by proximity before price. Fewer kilometers means less freight, fewer emissions and deliveries in days rather than weeks.",
     metric: "18 km",
-    metricLabel: "Distancia media entre las partes",
+    metricLabel: "Average distance between parties",
   },
 ];
 
 export const TRUSTED_COMPANIES = [
-  "Maderera del Sur",
-  "ACERTEC",
-  "Grupo Rivas",
-  "Textiles Andina",
+  "Southgate Timber",
+  "Acertec",
+  "Rivas Group",
+  "Andina Textiles",
   "PolyForm",
-  "Cementos Vega",
+  "Vega Cement",
 ] as const;
 
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: "t1",
     quote:
-      "Teníamos 40 toneladas de recortes de MDF ocupando bodega y costándonos dinero cada mes. Se movieron en once días a tres talleres que están a menos de veinte kilómetros.",
+      "We had 40 tons of MDF offcuts taking up warehouse space and costing us money every month. They moved in eleven days to three workshops less than twenty kilometers away.",
     name: "Lucía Ferreyra",
-    role: "Directora de Operaciones",
-    company: "Maderera del Sur",
+    role: "Director of Operations",
+    company: "Southgate Timber",
     initials: "LF",
   },
   {
     id: "t2",
     quote:
-      "Compramos perfil estructural de segundo uso con certificado de origen. Mismo estándar que exige nuestra obra, a poco más de la mitad del precio de lista.",
+      "We bought second-use structural steel with a certificate of origin. The same standard our sites require, at a little over half the list price.",
     name: "Andrés Rivas",
-    role: "Gerente de Compras",
-    company: "Grupo Rivas Construcción",
+    role: "Procurement Manager",
+    company: "Rivas Group",
     initials: "AR",
   },
   {
     id: "t3",
     quote:
-      "Lo que más pesó en la decisión fue la trazabilidad. Cada movimiento queda documentado y eso nos sirvió directo para el reporte de sustentabilidad anual.",
+      "What tipped the decision was traceability. Every movement is documented, and that fed straight into our annual sustainability report.",
     name: "Mariana Ocampo",
-    role: "Líder de Sustentabilidad",
+    role: "Head of Sustainability",
     company: "PolyForm",
     initials: "MO",
   },
@@ -111,49 +122,45 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const FAQS: FaqItem[] = [
   {
-    id: "costo",
-    question: "¿Cuánto cuesta participar en la red?",
+    id: "cost",
+    question: "What does it cost to join the network?",
     answer:
-      "Durante el programa piloto no hay costo de alta ni mensualidad. Publicar material y navegar el inventario es gratuito. Cuando una operación se concreta cobramos una comisión sobre el monto transado, y en los intercambios sin dinero de por medio no cobramos nada.",
+      "There is no signup fee and no monthly charge during the pilot. Listing material and browsing inventory are free. When a deal closes we take a commission on the transacted amount, and on straight swaps with no money involved we charge nothing.",
   },
   {
-    id: "materiales",
-    question: "¿Qué tipo de materiales puedo publicar?",
+    id: "materials",
+    question: "What kind of materials can I list?",
     answer:
-      "Excedentes de manufactura y construcción: madera y derivados, metales, polímeros, textiles industriales, áridos, vidrio, papel y cartón. Aceptamos material sobrante de producción, sobrestock, lotes descontinuados y piezas de desmontaje en buen estado. No operamos residuos peligrosos ni material que requiera licencia especial de manejo.",
+      "Manufacturing and construction surplus: timber and derivatives, metals, polymers, industrial textiles, aggregates, glass, paper and cardboard. We accept production offcuts, overstock, discontinued lots and salvaged parts in good condition. We do not handle hazardous waste or anything requiring a special handling license.",
   },
   {
-    id: "verificacion",
-    question: "¿Cómo verifican a las empresas de la red?",
+    id: "verification",
+    question: "How do you verify the companies on the network?",
     answer:
-      "Validamos constitución legal, domicilio fiscal y giro declarado antes de aprobar el acceso. Las empresas con documentación de origen y ficha técnica de sus lotes reciben el distintivo de proveedor verificado, que es el filtro que la mayoría de los compradores aplica por defecto.",
+      "We check legal incorporation, registered address and declared line of business before approving access. Companies that supply proof of origin and a spec sheet for their lots get the verified supplier badge, which is the filter most buyers apply by default.",
   },
   {
-    id: "logistica",
-    question: "¿Se encargan del transporte?",
+    id: "transport",
+    question: "Do you handle transport?",
     answer:
-      "El traslado lo coordinan las partes, y por eso ordenamos el inventario por cercanía: la distancia media entre comprador y vendedor en la red es de 18 kilómetros. Contamos con transportistas aliados por zona que puedes contratar desde la misma operación si no tienes flota propia.",
+      "The two parties arrange haulage between them, which is exactly why we sort inventory by proximity: the average distance between buyer and seller on the network is 18 kilometers. We have carrier partners by region you can book from inside the deal if you do not run your own fleet.",
   },
   {
-    id: "trazabilidad",
-    question: "¿Qué documentación recibo por cada operación?",
+    id: "paperwork",
+    question: "What documentation do I get for each transaction?",
     answer:
-      "Cada movimiento genera un certificado de destino con tipo de material, volumen, origen, receptor y fecha. Es el documento que tus áreas de cumplimiento y sustentabilidad necesitan para acreditar el desvío de residuos en reportes ESG.",
+      "Every movement generates a certificate of destination recording material type, volume, origin, recipient and date. It is the document your compliance and sustainability teams need to evidence waste diversion in ESG reporting.",
   },
   {
-    id: "acceso",
-    question: "¿Cuánto tarda la aprobación?",
+    id: "approval",
+    question: "How long does approval take?",
     answer:
-      "Revisamos cada solicitud de forma manual y respondemos en menos de 48 horas hábiles. Si tu empresa califica, agendamos una llamada breve de quince minutos para configurar tu catálogo inicial y dejarte publicando el mismo día.",
+      "We review every request by hand and reply within 48 business hours. If your company qualifies we book a short fifteen-minute call to set up your initial catalog and get you listing the same day.",
   },
 ];
 
 export const NAV_LINKS = [
-  { href: "#beneficios", label: "Beneficios" },
-  { href: "#confianza", label: "Casos" },
-  { href: "#preguntas", label: "Preguntas" },
+  { href: "#benefits", label: "Benefits" },
+  { href: "#customers", label: "Customers" },
+  { href: "#faq", label: "FAQ" },
 ] as const;
-
-/** Repository behind this demo, linked from the banner and the footer. */
-export const REPO_URL =
-  "https://github.com/santiagocastro1506/Landing-Page-Test2";

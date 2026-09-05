@@ -5,7 +5,7 @@ import { HERO_STATS } from "@/lib/content";
 
 export function Hero() {
   return (
-    <section id="inicio" className="relative isolate overflow-hidden">
+    <section id="top" className="relative isolate overflow-hidden">
       {/*
         Backdrop is two flat, low-contrast layers: a single-hue wash and a
         hairline dot grid, both masked out before they reach the content.
@@ -51,22 +51,22 @@ export function Hero() {
             className="h-7 gap-2 rounded-full border-brand-line bg-surface px-3 text-[0.8125rem] font-medium text-foreground shadow-[var(--shadow-soft-sm)]"
           >
             <span aria-hidden className="size-1.5 rounded-full bg-brand" />
-            Programa piloto abierto · Cupo limitado por región
+            Pilot program open · Limited places per region
           </Badge>
 
           <h1 className="mt-7 font-display text-[clamp(2.5rem,1.6rem+3.8vw,4.25rem)] leading-[1.06] tracking-[-0.02em] text-balance">
-            Lo que sobra en tu planta es{" "}
-            <span className="marker">materia prima</span> en la de al lado
+            What is surplus at your plant is{" "}
+            <span className="marker">raw material</span> at the one next door
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-muted-foreground text-pretty sm:text-lg">
-            El mercado B2B donde empresas de manufactura y construcción venden o
-            intercambian sus excedentes de material. Menos residuo que pagar por
-            retirar, menos insumo que comprar a precio de lista, y todo dentro de
-            tu propio radio logístico.
+            The B2B marketplace where manufacturing and construction companies
+            sell or trade their surplus material. Less waste you pay to have
+            hauled away, fewer inputs you buy at list price, and all of it inside
+            your own delivery radius.
           </p>
 
-          <div id="acceso" className="mt-9 w-full max-w-md scroll-mt-28 text-left">
+          <div id="access" className="mt-9 w-full max-w-md scroll-mt-28 text-left">
             <EarlyAccessForm />
           </div>
         </div>

@@ -8,13 +8,13 @@ import { TESTIMONIALS, TRUSTED_COMPANIES } from "@/lib/content";
 export function SocialProof() {
   return (
     <section
-      id="confianza"
+      id="customers"
       className="scroll-mt-24 border-y border-hairline bg-surface-sunken py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <p className="text-center text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
-            Industrias locales que ya confían en nosotros
+            Local industries already working with us
           </p>
         </Reveal>
 
@@ -30,9 +30,9 @@ export function SocialProof() {
 
         <Reveal delay={120} className="mt-20">
           <SectionHeading
-            eyebrow="Lo que dicen"
-            title="Operaciones reales, no intenciones"
-            lede="Tres socios de la red describen qué cambió desde que su excedente dejó de ser un costo de disposición."
+            eyebrow="What they say"
+            title="Closed deals, not good intentions"
+            lede="Three partners describe what changed once their surplus stopped being a disposal cost."
           />
         </Reveal>
 
@@ -67,7 +67,7 @@ export function SocialProof() {
                       </Avatar>
                       {/*
                         Names and job titles wrap, never truncate — cutting
-                        "Grupo Rivas Construcció…" is worse than a second line.
+                        "Procurement Manager, Rivas Gro…" is worse than a wrap.
                       */}
                       <div className="min-w-0 leading-tight">
                         <p className="text-sm font-medium">{testimonial.name}</p>

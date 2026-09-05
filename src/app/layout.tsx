@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { BRAND_NAME } from "@/lib/content";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
@@ -31,30 +33,30 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ??
       "https://santiagocastro1506.github.io/Landing-Page-Test2",
   ),
-  title: "Economía Circular — La red donde tus sobrantes valen",
+  title: `${BRAND_NAME} — Where your surplus becomes someone's raw material`,
   description:
-    "Mercado B2B para vender o intercambiar materiales sobrantes de manufactura y construcción entre empresas locales. Menos desperdicio, menor costo de materia prima, logística de proximidad.",
+    "B2B marketplace to sell or trade surplus manufacturing and construction materials between local companies. Less waste, lower raw material costs, proximity logistics.",
   keywords: [
-    "economía circular",
-    "materiales sobrantes",
-    "marketplace B2B",
-    "manufactura",
-    "construcción",
-    "sustentabilidad",
+    "circular economy",
+    "surplus materials",
+    "B2B marketplace",
+    "manufacturing",
+    "construction",
+    "sustainability",
   ],
   openGraph: {
-    title: "Economía Circular — La red donde tus sobrantes valen",
+    title: `${BRAND_NAME} — Where your surplus becomes someone's raw material`,
     description:
-      "Conecta con empresas locales para vender o intercambiar materiales sobrantes de manufactura y construcción.",
+      "Connect with local companies to sell or trade surplus manufacturing and construction materials.",
     type: "website",
-    locale: "es_MX",
+    locale: "en_US",
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="es"
+      lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-canvas">

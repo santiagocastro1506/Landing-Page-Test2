@@ -40,5 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# agent tooling (skills locales, no forma parte del código de la app)
+# agent tooling (local skills, not part of the application source)
 /.claude

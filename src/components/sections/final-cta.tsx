@@ -3,7 +3,7 @@ import { Reveal } from "@/components/shared/reveal";
 
 export function FinalCta() {
   return (
-    <section id="unirse" className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-28">
+    <section id="join" className="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-28">
       <Reveal>
         <div className="relative isolate mx-auto max-w-5xl overflow-hidden rounded-3xl bg-brand-deep px-6 py-16 text-primary-foreground shadow-[var(--shadow-soft-lg)] sm:px-14 sm:py-20">
           {/* Same dot grid as the hero, inverted — bookends the page. */}
@@ -23,12 +23,12 @@ export function FinalCta() {
 
           <div className="mx-auto max-w-xl text-center">
             <h2 className="font-display text-[clamp(2rem,1.5rem+2.2vw,3rem)] leading-[1.1] tracking-[-0.02em] text-balance">
-              Tu excedente ya tiene comprador. Falta que se conozcan.
+              Your surplus already has a buyer. They just have not met yet.
             </h2>
             <p className="mx-auto mt-5 max-w-md text-[1.0625rem] leading-relaxed text-primary-foreground/70 text-pretty">
-              Deja tu correo corporativo y abrimos tu cuenta en la red. Sin
-              permanencia, sin costo de alta y con tu primer catálogo configurado
-              el mismo día.
+              Leave your work email and we will open your account on the
+              network. No lock-in, no signup fee, and your first catalog
+              configured the same day.
             </p>
 
             <div className="mx-auto mt-9 max-w-md text-left">

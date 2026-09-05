@@ -3,10 +3,10 @@ import { Separator } from "@/components/ui/separator";
 import { REPO_URL } from "@/lib/content";
 
 const FOOTER_LINKS = [
-  { href: "#beneficios", label: "Beneficios" },
-  { href: "#confianza", label: "Casos" },
-  { href: "#preguntas", label: "Preguntas" },
-  { href: "#acceso", label: "Solicitar acceso" },
+  { href: "#benefits", label: "Benefits" },
+  { href: "#customers", label: "Customers" },
+  { href: "#faq", label: "FAQ" },
+  { href: "#access", label: "Request access" },
 ] as const;
 
 export function SiteFooter() {
@@ -16,7 +16,7 @@ export function SiteFooter() {
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
           <Logo />
 
-          <nav aria-label="Pie de página">
+          <nav aria-label="Footer">
             <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
               {FOOTER_LINKS.map((link) => (
                 <li key={link.href}>
@@ -38,7 +38,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-2 text-[0.8125rem] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} · Concepto y desarrollo de{" "}
+            © {new Date().getFullYear()} · Concept and build by{" "}
             <a
               href={REPO_URL}
               target="_blank"
@@ -49,8 +49,8 @@ export function SiteFooter() {
             </a>
           </p>
           <p>
-            Proyecto de demostración. Las empresas, los testimonios y las cifras
-            son ficticios y el formulario no envía datos.
+            Demonstration project. The companies, testimonials and figures are
+            fictional, and the form does not send any data.
           </p>
         </div>
       </div>

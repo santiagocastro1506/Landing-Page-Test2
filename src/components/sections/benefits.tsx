@@ -7,20 +7,20 @@ import { BENEFITS } from "@/lib/content";
 
 // Icons stay out of the content module so copy has no React dependency.
 const ICONS = {
-  residuos: Recycle,
-  ahorro: TrendingDown,
-  logistica: MapPin,
+  waste: Recycle,
+  savings: TrendingDown,
+  logistics: MapPin,
 } as const;
 
 export function Benefits() {
   return (
-    <section id="beneficios" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="benefits" className="scroll-mt-24 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
-            eyebrow="Por qué unirse"
-            title="Tres razones que se ven en el balance"
-            lede="No es un programa de imagen corporativa. Es inventario que dejas de tirar, insumo que dejas de comprar y flete que dejas de pagar."
+            eyebrow="Why join"
+            title="Three reasons that show up on the balance sheet"
+            lede="This is not a corporate image program. It is inventory you stop throwing away, input you stop buying and freight you stop paying for."
           />
         </Reveal>
 
