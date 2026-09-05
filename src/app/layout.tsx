@@ -27,11 +27,11 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  // Open Graph URLs must be absolute. The deploy workflow injects the real
-  // origin; the fallback is the GitHub Pages address for this repo.
+  // Open Graph URLs must be absolute. Set NEXT_PUBLIC_SITE_URL in the Vercel
+  // project if the production domain ever changes.
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ??
-      "https://santiagocastro1506.github.io/Circular-Economy",
+      "https://landing-page-test2-seven.vercel.app",
   ),
   title: `${BRAND_NAME} — Where your surplus becomes someone's raw material`,
   description:

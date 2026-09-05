@@ -4,7 +4,7 @@ Conversion landing page for a B2B marketplace where manufacturing and
 construction companies sell or trade surplus material with other businesses in
 their area.
 
-**[View the live demo →](https://santiagocastro1506.github.io/Circular-Economy/)**
+**[View the live demo →](https://landing-page-test2-seven.vercel.app)**
 
 > **Demonstration project.** The company does not exist, nor does the network,
 > nor the figures. The businesses and testimonials are fictional, and the form
@@ -21,7 +21,7 @@ their area.
 | Components | shadcn/ui — `radix-nova` style, on Radix UI |
 | Icons | Lucide |
 | Typography | Geist (UI) · Instrument Serif (display) |
-| Hosting | GitHub Pages via GitHub Actions |
+| Hosting | Vercel |
 
 ## Getting started
 
@@ -102,14 +102,14 @@ shows that error state instead of the success state — that is intentional.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds the static export and publishes it to
-GitHub Pages on every push to `main`. To enable it the first time:
-**Settings → Pages → Source: GitHub Actions**.
+Vercel builds and deploys on every push to `main`; no configuration needed
+beyond connecting the repository.
 
-Next inlines the path prefix into the bundle at build time, so the workflow
-passes `NEXT_PUBLIC_BASE_PATH` and `NEXT_PUBLIC_SITE_URL` from the Pages
-configuration itself. Locally, and on any root-domain host, both stay empty and
-the site works unchanged.
+The build is a static export (`output: "export"` in `next.config.ts`), so the
+contents of `./out` can be dropped on any static host — Netlify, S3, GitHub
+Pages, a plain nginx — without changing code. The only host-specific value is
+`NEXT_PUBLIC_SITE_URL`, which sets the Open Graph origin and falls back to the
+current production domain.
 
 ## License
 
