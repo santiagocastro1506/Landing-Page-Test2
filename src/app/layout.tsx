@@ -25,8 +25,12 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  // Required for Open Graph/Twitter asset URLs to resolve absolutely.
-  metadataBase: new URL("https://economiacircular.example"),
+  // Open Graph URLs must be absolute. The deploy workflow injects the real
+  // origin; the fallback is the GitHub Pages address for this repo.
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      "https://santiagocastro1506.github.io/Landing-Page-Test2",
+  ),
   title: "Economía Circular — La red donde tus sobrantes valen",
   description:
     "Mercado B2B para vender o intercambiar materiales sobrantes de manufactura y construcción entre empresas locales. Menos desperdicio, menor costo de materia prima, logística de proximidad.",

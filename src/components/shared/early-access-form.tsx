@@ -78,7 +78,7 @@ export function EarlyAccessForm({
 
     setStatus("success");
     toast.success("Solicitud registrada", {
-      description: "Revisamos tu empresa y te escribimos en menos de 48 horas.",
+      description: "Es una demo: no se envió ni se guardó ningún dato.",
     });
   }
 
@@ -107,6 +107,19 @@ export function EarlyAccessForm({
           <p className="text-sm font-medium">Solicitud registrada</p>
           <p className={cn("text-sm", inverted ? "text-primary-foreground/70" : "text-muted-foreground")}>
             Te escribimos a {email.trim()} en menos de 48 horas hábiles.
+          </p>
+          {/*
+            The submit handler is a setTimeout, not a request. Without this
+            line the page promises a real visitor a reply that no one will
+            send, which is a lie the design polish does not excuse.
+          */}
+          <p
+            className={cn(
+              "mt-1 text-xs",
+              inverted ? "text-primary-foreground/60" : "text-muted-foreground",
+            )}
+          >
+            Demo: el correo no se envió ni se almacenó.
           </p>
         </div>
       </div>

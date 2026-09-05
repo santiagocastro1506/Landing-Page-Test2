@@ -153,3 +153,7 @@ export const NAV_LINKS = [
   { href: "#confianza", label: "Casos" },
   { href: "#preguntas", label: "Preguntas" },
 ] as const;
+
+/** Repository behind this demo, linked from the banner and the footer. */
+export const REPO_URL =
+  "https://github.com/santiagocastro1506/Landing-Page-Test2";

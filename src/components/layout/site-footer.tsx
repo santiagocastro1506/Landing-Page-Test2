@@ -1,5 +1,6 @@
 import { Logo } from "@/components/brand/logo";
 import { Separator } from "@/components/ui/separator";
+import { REPO_URL } from "@/lib/content";
 
 const FOOTER_LINKS = [
   { href: "#beneficios", label: "Beneficios" },
@@ -36,8 +37,21 @@ export function SiteFooter() {
         <Separator className="my-8 bg-hairline" />
 
         <div className="flex flex-col gap-2 text-[0.8125rem] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Economía Circular. Todos los derechos reservados.</p>
-          <p>Empresas, testimonios y métricas mostrados son ilustrativos.</p>
+          <p>
+            © {new Date().getFullYear()} · Concepto y desarrollo de{" "}
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="font-medium text-foreground underline underline-offset-3 transition-colors duration-200 hover:text-brand"
+            >
+              Santiago Castro
+            </a>
+          </p>
+          <p>
+            Proyecto de demostración. Las empresas, los testimonios y las cifras
+            son ficticios y el formulario no envía datos.
+          </p>
         </div>
       </div>
     </footer>

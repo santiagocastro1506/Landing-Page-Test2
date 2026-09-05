@@ -1,3 +1,4 @@
+import { DemoBanner } from "@/components/layout/demo-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Benefits } from "@/components/sections/benefits";
@@ -16,6 +17,7 @@ export default function Page() {
         Saltar al contenido
       </a>
 
+      <DemoBanner />
       <SiteHeader />
 
       <main id="contenido" className="flex-1">
