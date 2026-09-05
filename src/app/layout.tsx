@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   // origin; the fallback is the GitHub Pages address for this repo.
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ??
-      "https://santiagocastro1506.github.io/Landing-Page-Test2",
+      "https://santiagocastro1506.github.io/Circular-Economy",
   ),
   title: `${BRAND_NAME} — Where your surplus becomes someone's raw material`,
   description:

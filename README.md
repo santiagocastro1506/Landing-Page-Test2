@@ -4,7 +4,7 @@ Conversion landing page for a B2B marketplace where manufacturing and
 construction companies sell or trade surplus material with other businesses in
 their area.
 
-**[View the live demo →](https://santiagocastro1506.github.io/Landing-Page-Test2/)**
+**[View the live demo →](https://santiagocastro1506.github.io/Circular-Economy/)**
 
 > **Demonstration project.** The company does not exist, nor does the network,
 > nor the figures. The businesses and testimonials are fictional, and the form

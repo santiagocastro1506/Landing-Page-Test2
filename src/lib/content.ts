@@ -16,7 +16,7 @@ export const BRAND_NAME = "Circular Economy";
 
 /** Repository behind this demo, linked from the banner and the footer. */
 export const REPO_URL =
-  "https://github.com/santiagocastro1506/Landing-Page-Test2";
+  "https://github.com/santiagocastro1506/Circular-Economy";
 
 export type Benefit = {
   id: string;
